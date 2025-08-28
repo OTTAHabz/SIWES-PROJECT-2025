@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .result{
+            background-color:#123256;
+            height: 100vh;
+            width: 100%;
+        }
+        .gpa{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            width: 55%;
+            margin: auto;
+            background-color:darkgray;
+            padding: 10px;
+            font-size: 40px;
+            border-radius: 20px;
+            
+            
+        }
+        .but{
+            width: 200px;
+            height:40px;
+            border: none;
+            outline: none;
+            border-radius: 10px;
+            margin: 25px ;
+            padding: 5px;
+            font-size: 20px;
+            background-color: blue;
+            color: white;
+            margin-bottom: 20px;
+
+        }
+        .input{
+            width: 500px;
+            height:40px;
+            border: none;
+            outline: none;
+            border-radius: 15px;
+            margin: 5px ;
+            padding: 5px;
+            font-size: 20px;
+            
+            
+            
+            
+            
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPA APPLICATION</title>
+</head>
+<body>
+    <h1 style="margin:30px ;text-align: center; margin-top: 60px;">GRADE POINT AVERAGE APP</h1
+    <div class="result">
+        
+        <div class="gpa">
+            
+            <form action=" ">
+            
+                <div>
+                    <label class="label" for="">Grades:</label> <br>
+                    <input required class="input" type="text" id="grade" placeholder="Enter Grades separated by comma: A,B,C ..." >
+                </div> 
+                <div>
+                    <label  class="label" for="">Credit Units:</label> <br>
+                    <input  required class="input" type="text" id="cu" placeholder="Enter credits units separated by comma: 1,2,3..." >
+                <div>
+                    <label class="label"  for="">Gpa:</label> <br>
+                    <input class="input" type="text" id="output" readonly>
+                </div> 
+                <div>
+                    <input class="but"  type="button" value="Compute" onclick="display()">
+                    <input class="but"  type="button" value="Clear" onclick="del()">
+                </div>
+            
+            </form>
+        </div>
+    </div>
+
+
+     
+
+
+    <script>
+        function del(){
+            
+            document.getElementById("output").value = ""
+            document.getElementById("grade").value = ""
+            document.getElementById("cu").value = ""
+        }
+        function display(){
+            
+        sumgpcu = 0
+        sumcu = 0
+        gp = []
+        cu = []
+        gpcu = []
+        grad = document.getElementById("grade").value
+        //grade = grad.split(' ').join()
+        grade = grad.replace(' ',/\s+/g)
+        weight = document.getElementById("cu").value
+        //gtrim = grad.trim()
+        //alert(removespace)
+        //grade  = grad.split(',')
+        //alert(grade)
+        cu= weight.split(',')
+        //alert(cu)
+         //alert("ok")
+
+        getGradePoint()
+        getgpcu()
+        getGpa()
+        
+            }
+        
+    
+
+        function getGradePoint(){
+           
+            
+            for (x of grade){
+                if (x.toUpperCase() === "A"){
+                    gp.push(5)
+                }
+               else if (x.toUpperCase() === "B"){
+                    gp.push(4)
+                }
+               else if (x.toUpperCase() === "C"){
+                    gp.push(3)
+                }
+               else if (x.toUpperCase() === "D"){
+                    gp.push(2)
+                }
+               else if (x.toUpperCase() === "E"){
+                    gp.push(1)
+                }
+               else if (x.toUpperCase() === "F"){
+                    gp.push(0)
+                }
+            }
+        } 
+
+        function getgpcu(){
+            
+            for(i = 0;i<cu.length;i++){
+                gpcu.push(cu[i]*gp[i])
+
+            }
+    } 
+       function getGpa(){
+        for(i = 0;i<cu.length;i++){
+           sumgpcu = sumgpcu + gpcu[i]
+           sumcu = sumcu + Number(cu[i])
+       }
+       gpa = sumgpcu/sumcu
+       document.getElementById("output").value = gpa.toFixed(2)
+       localStorage.setItem("gpa",gpa)
+       ///alert(localStorage.getItem("gpa"))
+       
+    }
+        
+   
+       
+
+
+
+
+
+    </script>
+</body>
+</html>
